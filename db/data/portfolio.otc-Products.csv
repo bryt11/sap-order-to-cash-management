@@ -1,0 +1,6 @@
+ID;sku;name;priceCents;costCents;stock;reserved
+aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1;FIX-100;Industrial fastener set;2490;1350;120;0
+aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2;TOOL-200;Torque wrench;8990;5300;35;0
+aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa3;SAFE-300;Safety glove pack;1290;650;240;0
+aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa4;CHEM-400;Maintenance cleaner;1590;850;60;0
+aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa5;DRILL-500;Drill bit set;3590;2000;5;0

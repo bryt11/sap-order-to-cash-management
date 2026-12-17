@@ -1,0 +1,32 @@
+.otcMetrics, .otcAnalytics, .otcToolbar { gap: 1rem; }
+.otcMetrics, .otcAnalytics { margin-bottom: 1rem; }
+.otcKpi { flex: 1 1 12rem; min-width: 10rem; padding: 1rem; box-sizing: border-box; border: 1px solid var(--sapGroup_ContentBorderColor); border-radius: .75rem; background: var(--sapGroup_ContentBackground); gap: .5rem; }
+.otcKpi .sapUiIcon { color: var(--sapHighlightColor); }
+.otcKpi .sapMTitle { font-size: 1.5rem; }
+.otcAnalytics > .otcPanel { flex: 1 1 20rem; min-width: 0; }
+.otcPanel { margin-bottom: 1rem; border: 1px solid var(--sapGroup_ContentBorderColor); border-radius: .75rem; background: var(--sapGroup_ContentBackground); }
+.otcPanel .sapMPI { margin-top: .75rem; }
+.otcToolbar { margin: .75rem 0; align-items: center; }
+.otcDetail { margin-top: 1rem; padding: 1rem; gap: .5rem; border: 1px solid var(--sapGroup_ContentBorderColor); border-radius: .75rem; background: var(--sapGroup_ContentBackground); }
+@media (max-width: 600px) { .otcKpi { flex-basis: 100%; } .otcToolbar .sapMSF { max-width: 100%; } }
+.otcPage .sapMBarPH { padding-inline: 1rem; }
+.otcPage .sapMITBContent { padding: 1rem; }
+.otcAnalytics { display: grid !important; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; }
+.otcAnalytics > .otcPanel { width: 100% !important; min-width: 0; box-sizing: border-box; margin-bottom: 0; }
+.otcKpi { background: var(--sapTile_Background, var(--sapGroup_ContentBackground)); }
+.otcChartHeadline { font-size: 1.15rem; font-weight: 600; margin-bottom: .75rem; }
+.otcChartLabel { margin-top: .65rem; gap: .5rem; }
+.otcBarTrack { height: .85rem; background: var(--sapGroup_ContentBorderColor); border-radius: .25rem; overflow: hidden; margin-top: .35rem; }
+.otcBar { height: 100%; border-radius: .25rem; }
+.otcBar.revenue { background: #367fc4; }
+.otcBar.cost { background: #8292a6; }
+.otcBar.profit { background: #29945a; }
+.otcStatusChart { gap: 1.5rem; justify-content: center; min-height: 12rem; }
+.otcRing { width: 10rem; height: 10rem; border-radius: 50%; display: grid; place-items: center; }
+.otcRingCenter { width: 7rem; height: 7rem; border-radius: 50%; background: var(--sapGroup_ContentBackground); display: flex; flex-direction: column; justify-content: center; align-items: center; color: var(--sapTextColor); }
+.otcRingCenter strong { font-size: 2rem; }
+.otcLegendRow { gap: .5rem; margin-block: .3rem; }
+.otcLegendDot { display: inline-block; height: .75rem; width: .75rem; border-radius: .15rem; }
+.otcTimeline { gap: .5rem; margin-block: .5rem; }
+.otcStage { border: 1px solid var(--sapGroup_ContentBorderColor); border-radius: .35rem; padding: .5rem; }
+@media (max-width: 760px) { .otcAnalytics { grid-template-columns: 1fr; } .otcPage .sapMITBContent { padding: .5rem; } }

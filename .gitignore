@@ -1,0 +1,14 @@
+node_modules/
+gen/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+.env
+.env.*
+!.env.example
+.DS_Store
+package-lock.backup.json
+default-env.json
+.cdsrc-private.json
+coverage/

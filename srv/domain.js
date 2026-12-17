@@ -1,0 +1,8 @@
+'use strict';
+const transitions = { DRAFT:{submit:'PENDING',cancel:'CANCELLED'}, PENDING:{approve:'APPROVED',reject:'DRAFT',cancel:'CANCELLED'}, APPROVED:{ship:'SHIPPED',cancel:'CANCELLED'}, SHIPPED:{invoice:'INVOICED'}, INVOICED:{pay:'PAID'}, PAID:{}, CANCELLED:{} };
+function nextStatus(status, step) { if (!Object.hasOwn(transitions,status) || !Object.hasOwn(transitions[status],step)) throw new Error(`Cannot ${step} an order in ${status}`); return transitions[status][step]; }
+function quantity(value) { if (!Number.isInteger(value)||value<1||value>100000) throw new Error('Quantity must be an integer from 1 to 100000'); return value; }
+function money(value) { if (!Number.isInteger(value)||value<0||value>100000000) throw new Error('Money must be non-negative integer cents (max 100000000)'); return value; }
+function totals(items) { const result=items.reduce((a,i)=>({revenueCents:a.revenueCents+quantity(i.quantity)*money(i.priceCents),costCents:a.costCents+i.quantity*money(i.costCents)}),{revenueCents:0,costCents:0}); if(Object.values(result).some(v=>v>2147483647)) throw new Error('Order exceeds supported monetary limit'); return result; }
+function stockChange(product, qty, operation) { quantity(qty); const {stock,reserved}=product; if(!Number.isInteger(stock)||!Number.isInteger(reserved)||reserved<0||stock<reserved) throw new Error('Invalid inventory balance'); if(operation==='reserve'&&stock-reserved>=qty) return {stock,reserved:reserved+qty}; if(operation==='release'&&reserved>=qty) return {stock,reserved:reserved-qty}; if(operation==='issue'&&reserved>=qty) return {stock:stock-qty,reserved:reserved-qty}; throw new Error(`Insufficient inventory for ${operation}`); }
+module.exports={nextStatus,quantity,money,totals,stockChange};
